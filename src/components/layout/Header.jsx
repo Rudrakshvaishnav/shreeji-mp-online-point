@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { clientInfo } from '../../data/clientInfo';
 import { CallButton, WhatsAppButton } from '../ui/Button';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
 import './Header.css';
 
-export const Header = () => {
+export const Header = ({ theme = 'light', toggleTheme }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
@@ -40,6 +40,21 @@ export const Header = () => {
           <div className="desktop-call-wrap">
             <CallButton variant="primary" className="header-call-btn" />
           </div>
+
+          {/* Theme Toggle Button */}
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? "Switch to light mode" : "Switch to dark mode"}
+            title={theme === 'dark' ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {theme === 'dark' ? (
+              <Sun size={18} className="theme-toggle-icon icon-sun" />
+            ) : (
+              <Moon size={18} className="theme-toggle-icon icon-moon" />
+            )}
+          </button>
           
           {/* Mobile Hamburger Button */}
           <button 

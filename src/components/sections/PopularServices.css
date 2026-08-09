@@ -148,3 +148,38 @@
   margin-top: 4px;
   line-height: 1.45;
 }
+
+/* Dark Mode Overrides for Popular Services */
+[data-theme="dark"] .popular-header-note {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+[data-theme="dark"] .popular-row {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+@media (hover: hover) {
+  [data-theme="dark"] .popular-row:hover {
+    background-color: var(--color-surface-elevated);
+    border-color: var(--color-border-strong);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.30);
+  }
+
+  [data-theme="dark"] .popular-row:hover .popular-number {
+    color: var(--color-primary-red);
+  }
+}
+
+[data-theme="dark"] .popular-number {
+  color: #3E4856;
+}
+
+[data-theme="dark"] .popular-category-tag {
+  color: #93C5FD;
+  background-color: rgba(30, 39, 80, 0.6);
+  border-color: rgba(165, 180, 252, 0.2);
+}

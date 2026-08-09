@@ -28,6 +28,8 @@
   --color-bg-page: #FFFDF7;
   --color-bg-cream: #FCF8EC;
   --color-bg-card: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #FCF8EC;
   
   /* Text & Border Colors */
   --color-text-dark: #1C1917;
@@ -64,6 +66,48 @@
   --section-spacing: 40px; /* Compact mobile section spacing */
 }
 
+/* ==========================================================================
+   Dark Theme Overrides (Layered Visual Hierarchy & Natural Lighting)
+   ========================================================================== */
+[data-theme="dark"] {
+  /* Layered Dark Surfaces */
+  --color-bg-page: #0F141B;
+  --color-bg-cream: #121922;
+  --color-bg-card: #171E27;
+  --color-surface: #171E27;
+  --color-surface-elevated: #1D2631;
+  --color-surface-hover: #232E3B;
+  --color-surface-secondary: #121922;
+
+  /* Refined High-Contrast Typography */
+  --color-text-dark: #F4F5F7;
+  --color-text-body: #C2C8D0;
+  --color-text-muted: #8E98A6;
+  --color-text-light: #5A6578;
+  --color-text-location: #AAB3BE;
+  --color-text-footer-muted: #7F8996;
+
+  /* Subtle Hierarchy Borders */
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Subtle Warm & Branded Tints */
+  --color-red-tint: rgba(217, 40, 40, 0.16);
+  --color-yellow-light: rgba(244, 199, 46, 0.14);
+  --color-yellow-tint: rgba(244, 199, 46, 0.08);
+  --color-navy-tint: rgba(59, 130, 246, 0.14);
+  --color-green-tint: rgba(16, 185, 129, 0.14);
+  --color-magenta-tint: rgba(236, 72, 153, 0.14);
+
+  /* Soft Natural Lighting Shadows */
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.20);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
+  --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.22);
+  --shadow-elevated: 0 8px 28px rgba(0, 0, 0, 0.30);
+  --shadow-sticky-bar: 0 -4px 20px rgba(0, 0, 0, 0.35);
+}
+
 @media (min-width: 768px) {
   :root {
     --container-padding: 24px;
@@ -93,6 +137,7 @@ html {
   background-color: var(--color-bg-page);
   color: var(--color-text-body);
   -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--transition-smooth), color var(--transition-smooth);
 }
 
 body {
@@ -103,6 +148,7 @@ body {
   background-color: var(--color-bg-page);
   color: var(--color-text-body);
   overflow-x: hidden;
+  transition: background-color var(--transition-smooth), color var(--transition-smooth);
 }
 
 @media (min-width: 768px) {
@@ -226,6 +272,30 @@ h1, h2, h3, h4, h5, h6 {
   border-color: var(--color-primary-red);
   color: var(--color-primary-red);
   background-color: var(--color-red-tint);
+}
+
+[data-theme="dark"] .btn-outline {
+  background-color: var(--color-surface);
+  color: var(--color-text-dark);
+  border-color: var(--color-border-strong);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.20);
+}
+
+[data-theme="dark"] .btn-outline:hover {
+  border-color: var(--color-primary-red);
+  color: #FFFFFF;
+  background-color: var(--color-surface-hover);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .btn-outline:active {
+  background-color: rgba(217, 40, 40, 0.18);
+  border-color: var(--color-primary-red);
+}
+
+[data-theme="dark"] .btn:focus-visible {
+  outline: 2px solid var(--color-primary-red);
+  outline-offset: 2px;
 }
 
 .btn-yellow {

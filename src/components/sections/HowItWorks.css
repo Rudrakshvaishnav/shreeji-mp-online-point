@@ -43,3 +43,13 @@
 .step-title-en {
   font-size: 14px;
 }
+
+/* Dark Mode Overrides for How It Works */
+[data-theme="dark"] .step-card {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .step-number {
+  color: rgba(255, 255, 255, 0.15);
+}

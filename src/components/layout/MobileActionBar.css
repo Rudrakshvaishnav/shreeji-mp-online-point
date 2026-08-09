@@ -68,3 +68,31 @@
 .text-navy {
   color: var(--color-navy);
 }
+
+/* Dark Mode Overrides for Mobile Sticky Bar */
+[data-theme="dark"] .mobile-action-bar {
+  background-color: #151C25;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .action-item {
+  color: #C2C8D0;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .action-item:active {
+  background-color: #1D2631;
+}
+
+[data-theme="dark"] .action-item.action-whatsapp {
+  color: #22C55E;
+}
+
+[data-theme="dark"] .action-item.action-call {
+  color: #EF4444;
+}
+
+[data-theme="dark"] .text-navy {
+  color: #93C5FD;
+}

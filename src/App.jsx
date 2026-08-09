@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Header } from './components/layout/Header';
 import { MobileActionBar } from './components/layout/MobileActionBar';
 import { Footer } from './components/layout/Footer';
@@ -10,10 +10,38 @@ import { Location } from './components/sections/Location';
 import { ContactCTA } from './components/sections/ContactCTA';
 
 function App() {
+  const [theme, setTheme] = useState(() => {
+    try {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        return savedTheme;
+      }
+      if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        return 'dark';
+      }
+      return 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('theme', theme);
+    } catch (e) {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prevTheme) => (prevTheme === 'dark' ? 'light' : 'dark'));
+  };
+
   return (
     <div className="app-layout">
       {/* Branded Header */}
-      <Header />
+      <Header theme={theme} toggleTheme={toggleTheme} />
 
       <main>
         {/* Asymmetric Hero with Live Signboard Tribute */}

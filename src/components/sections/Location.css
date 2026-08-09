@@ -163,4 +163,40 @@
 
 .meta-link:hover {
   text-decoration: underline;
-  opacity: 0.9;}
+  opacity: 0.9;
+}
+
+/* Dark Mode Overrides for Location */
+[data-theme="dark"] .location-banner {
+  background: linear-gradient(135deg, #171E27 0%, #1D2631 100%);
+  border-color: var(--color-border);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="dark"] .location-badge {
+  background-color: rgba(244, 199, 46, 0.14);
+  border-color: rgba(244, 199, 46, 0.35);
+  color: var(--color-yellow);
+}
+
+[data-theme="dark"] .location-sub-en {
+  color: #AAB3BE;
+}
+
+[data-theme="dark"] .location-exterior-wrap {
+  border-color: var(--color-border);
+  background-color: #121922;
+}
+
+[data-theme="dark"] .location-card-meta {
+  background-color: #121922;
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .meta-item {
+  color: #C2C8D0;
+}
+
+[data-theme="dark"] .meta-item strong {
+  color: #F4F5F7;
+}

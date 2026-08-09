@@ -133,3 +133,45 @@
   font-size: 11px;
   color: rgba(255, 255, 255, 0.5);
 }
+
+/* Dark Mode Overrides for Footer */
+[data-theme="dark"] .footer-wrap {
+  background-color: #0B1016;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .footer-brand {
+  color: #F4F5F7;
+}
+
+[data-theme="dark"] .footer-info-item {
+  color: #AAB3BE;
+}
+
+[data-theme="dark"] .footer-contact-pill {
+  color: #AAB3BE;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .footer-contact-pill:hover,
+[data-theme="dark"] .footer-contact-pill:active {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #F4F5F7;
+}
+
+[data-theme="dark"] .footer-nav-row a {
+  color: #AAB3BE;
+}
+
+[data-theme="dark"] .footer-nav-row a:hover {
+  color: var(--color-yellow);
+}
+
+[data-theme="dark"] .footer-bottom {
+  border-top-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .copyright-text {
+  color: #7F8996;
+}

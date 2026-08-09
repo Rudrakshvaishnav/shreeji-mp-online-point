@@ -79,3 +79,10 @@
   border-color: var(--color-yellow);
   color: var(--color-yellow);
 }
+
+/* Dark Mode Overrides for Section Heading */
+[data-theme="dark"] .section-badge {
+  background-color: rgba(244, 199, 46, 0.15);
+  border-color: var(--color-yellow);
+  color: var(--color-yellow);
+}
