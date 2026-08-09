@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Shri Ji M.P. Online Point — Master Design System (Quietly Polished Interaction)
+   ========================================================================== */
+
+:root {
+  /* Core Brand Colors */
+  --color-primary-red: #D92828;
+  --color-deep-red: #B91C1C;
+  --color-bright-red: #DC2626;
+  --color-red-tint: #FEF2F2;
+  
+  --color-yellow: #F4C72E;
+  --color-yellow-dark: #D9A814;
+  --color-yellow-light: #FFF8DD;
+  --color-yellow-tint: #FEFCE8;
+  
+  --color-navy: #1E2750;
+  --color-navy-dark: #121835;
+  --color-navy-tint: #EFF6FF;
+  
+  --color-green: #0D7A3E;
+  --color-green-tint: #ECFDF5;
+  
+  --color-magenta: #C2185B;
+  --color-magenta-tint: #FDF2F8;
+
+  /* Neutrals & Backgrounds */
+  --color-bg-page: #FFFDF7;
+  --color-bg-cream: #FCF8EC;
+  --color-bg-card: #FFFFFF;
+  
+  /* Text & Border Colors */
+  --color-text-dark: #1C1917;
+  --color-text-body: #374151;
+  --color-text-muted: #6B7280;
+  --color-text-light: #9CA3AF;
+  
+  --color-border: #E8E2D2;
+  --color-border-subtle: #F3EFE6;
+
+  /* Typography */
+  --font-hi: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --font-en: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Radii & Shadows */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 2px 8px rgba(28, 25, 23, 0.05);
+  --shadow-hover: 0 4px 14px rgba(28, 25, 23, 0.08);
+  --shadow-sticky-bar: 0 -4px 16px rgba(0, 0, 0, 0.08);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-smooth: 200ms ease;
+
+  /* Container & Mobile Spacing */
+  --container-max-width: 1160px;
+  --container-padding: 16px;
+  --section-spacing: 40px; /* Compact mobile section spacing */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --container-padding: 24px;
+    --section-spacing: 64px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --container-padding: 32px;
+    --section-spacing: 80px;
+  }
+}
+
+/* ==========================================================================
+   CSS Reset & Base
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-en);
+  background-color: var(--color-bg-page);
+  color: var(--color-text-body);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.55;
+  font-size: 15px;
+  background-color: var(--color-bg-page);
+  color: var(--color-text-body);
+  overflow-x: hidden;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+/* Fonts */
+.font-hi {
+  font-family: var(--font-hi);
+}
+
+.font-en {
+  font-family: var(--font-en);
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-text-dark);
+  font-family: var(--font-hi);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+/* Section Spacing */
+.section {
+  padding-top: var(--section-spacing);
+  padding-bottom: var(--section-spacing);
+  position: relative;
+}
+
+.section-cream {
+  background-color: var(--color-bg-cream);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-navy {
+  background-color: var(--color-navy-dark);
+  color: #FFFFFF;
+}
+
+/* Utility Helpers */
+.text-dark { color: var(--color-text-dark); }
+.text-red { color: var(--color-primary-red); }
+.text-muted { color: var(--color-text-muted); }
+.text-center { text-align: center; }
+
+/* Safe padding for mobile bottom bar */
+.pb-safe {
+  padding-bottom: calc(82px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .pb-safe {
+    padding-bottom: 0;
+  }
+}
+
+/* ==========================================================================
+   Buttons & Micro-interactions
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  min-height: 48px; /* Touch target >= 48px */
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font-hi);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  border: 1.5px solid transparent;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--color-primary-red);
+  color: #FFFFFF;
+  border-color: var(--color-primary-red);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-deep-red);
+  border-color: var(--color-deep-red);
+}
+
+.btn-outline {
+  background-color: #FFFFFF;
+  color: var(--color-text-dark);
+  border-color: var(--color-border);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-primary-red);
+  color: var(--color-primary-red);
+  background-color: var(--color-red-tint);
+}
+
+.btn-yellow {
+  background-color: var(--color-yellow);
+  color: var(--color-navy-dark);
+  border-color: var(--color-yellow-dark);
+  font-weight: 700;
+}
+
+.btn-yellow:hover {
+  background-color: #EAB308;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .btn-full {
+    width: auto;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transform: none !important;
+  }
+}

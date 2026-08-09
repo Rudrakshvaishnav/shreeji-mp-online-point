@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Vite
+.vite/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Antigravity / temporary recovery files
+location_raw.txt
+location_recovered.txt
+location_search_results.json
+mobile_action_bar_raw.txt

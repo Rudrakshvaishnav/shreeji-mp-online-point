@@ -1,0 +1,45 @@
+.steps-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .steps-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.step-card {
+  background-color: var(--color-white);
+  border: var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  text-align: center;
+  position: relative;
+}
+
+.step-number {
+  font-size: 48px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-border-light);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.step-title-hi {
+  color: var(--color-text-dark);
+  margin-bottom: 4px;
+}
+
+.step-title-en {
+  font-size: 14px;
+}

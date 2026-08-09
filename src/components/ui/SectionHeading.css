@@ -1,0 +1,81 @@
+.section-heading {
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+@media (min-width: 768px) {
+  .section-heading {
+    margin-bottom: 40px;
+  }
+}
+
+.section-heading.is-center {
+  align-items: center;
+  text-align: center;
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-deep-red);
+  background-color: var(--color-yellow-light);
+  border: 1px solid var(--color-yellow-dark);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+}
+
+.heading-title-hi {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--color-text-dark);
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+}
+
+@media (min-width: 768px) {
+  .heading-title-hi {
+    font-size: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heading-title-hi {
+    font-size: 36px;
+  }
+}
+
+.heading-title-en {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-top: 6px;
+  letter-spacing: -0.1px;
+}
+
+@media (min-width: 768px) {
+  .heading-title-en {
+    font-size: 16px;
+  }
+}
+
+/* Light version for dark background sections */
+.section-heading.is-light .heading-title-hi {
+  color: #FFFFFF;
+}
+
+.section-heading.is-light .heading-title-en {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.section-heading.is-light .section-badge {
+  background-color: rgba(244, 199, 46, 0.2);
+  border-color: var(--color-yellow);
+  color: var(--color-yellow);
+}

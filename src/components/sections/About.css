@@ -1,0 +1,242 @@
+.about-section {
+  background-color: var(--color-bg-cream);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.about-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .about-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 48px;
+    align-items: center;
+  }
+}
+
+/* Photo Card */
+.about-photo-wrap {
+  width: 100%;
+}
+
+.about-photo-card {
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.about-image-container {
+  position: relative;
+  width: 100%;
+  height: 200px; /* Compact on mobile */
+  overflow: hidden;
+  background-color: var(--color-bg-page);
+}
+
+@media (min-width: 390px) {
+  .about-image-container {
+    height: 220px;
+  }
+}
+
+@media (min-width: 768px) {
+  .about-image-container {
+    height: 280px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-image-container {
+    height: 320px;
+  }
+}
+
+.about-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-image-overlay {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  background: rgba(18, 24, 53, 0.88);
+  color: #FFFFFF;
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  font-size: 11px;
+  font-weight: 600;
+  border-left: 2px solid var(--color-yellow);
+}
+
+/* Mock Interior Fallback */
+.about-mock-interior {
+  padding: 16px 14px;
+  background-color: #FFFFFF;
+}
+
+.mock-interior-header {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-navy-dark);
+  text-align: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.mock-icon-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mock-icon-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 8px;
+  background-color: var(--color-bg-cream);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-dark);
+}
+
+.mock-interior-tagline {
+  font-size: 12px;
+  color: var(--color-text-body);
+  text-align: center;
+  background-color: var(--color-yellow-light);
+  border: 1px solid var(--color-yellow-dark);
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  font-weight: 600;
+}
+
+/* Badge Bar */
+.about-badge-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background-color: var(--color-bg-page);
+  border-top: 1px solid var(--color-border);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.badge-tag {
+  color: var(--color-text-dark);
+}
+
+.badge-status {
+  color: var(--color-green);
+}
+
+/* Right Content */
+.about-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-text-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-body);
+  margin-bottom: 18px;
+}
+
+@media (min-width: 768px) {
+  .about-text-body {
+    font-size: 16px;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+}
+
+.about-lead {
+  font-size: 15px;
+  color: var(--color-text-dark);
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .about-lead {
+    font-size: 17px;
+  }
+}
+
+/* Values Grid */
+.about-values-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .about-values-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+}
+
+.value-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+@media (min-width: 768px) {
+  .value-card {
+    padding: 16px;
+    border-radius: var(--radius-md);
+  }
+}
+
+.value-icon-wrap {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-red-tint);
+  border: 1px solid #FCA5A5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary-red);
+  flex-shrink: 0;
+}
+
+.value-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  margin-bottom: 2px;
+}
+
+.value-desc {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  line-height: 1.35;
+}
