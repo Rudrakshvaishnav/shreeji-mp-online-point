@@ -16,9 +16,6 @@ function App() {
       if (savedTheme === 'dark' || savedTheme === 'light') {
         return savedTheme;
       }
-      if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        return 'dark';
-      }
       return 'light';
     } catch {
       return 'light';
